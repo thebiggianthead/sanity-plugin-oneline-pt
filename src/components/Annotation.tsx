@@ -2,7 +2,7 @@ import {BlockAnnotationRenderProps, useEditor, useEditorSelector} from '@portabl
 import * as selectors from '@portabletext/editor/selectors'
 import {EditIcon, TrashIcon} from '@sanity/icons'
 import {Box, Button, Flex, Popover, Text} from '@sanity/ui'
-import {cloneDeep} from 'lodash'
+import cloneDeep from 'lodash/cloneDeep.js'
 import {
   type Dispatch,
   type JSX,

@@ -1,3 +1,3 @@
-export {OneLinePtInput} from './components/OneLinePtInput'
+export {OneLinePtInput} from './plugin'
 export {oneLinePortableText, ptStringPreview, toPlainText} from './plugin'
 export * from './types'

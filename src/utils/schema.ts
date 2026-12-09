@@ -22,8 +22,7 @@ export function createEditorSchema(
   }
 
   const childrenField = blockType.fields?.find((field) => field.name === 'children') as
-    | {type: ArraySchemaType}
-    | undefined
+    {type: ArraySchemaType} | undefined
   if (!childrenField) {
     throw new Error('Children field for block type found in schema (required)')
   }
@@ -32,8 +31,7 @@ export function createEditorSchema(
     throw new Error('Valid types for block children not found in schema (required)')
   }
   const spanType = ofType.find((memberType) => memberType.name === 'span') as
-    | ObjectSchemaType
-    | undefined
+    ObjectSchemaType | undefined
   if (!spanType) {
     throw new Error('Span type not found in schema (required)')
   }
@@ -45,6 +43,7 @@ export function createEditorSchema(
     of: portableTextType.of?.filter((field) => field.name === blockType.name) || [],
   }
 
+  // @portabletext/editor is typed with its own copy of @sanity/types, not the Studio's
   return {
     styles: resolveStyles(blockType),
     decorators: resolveEnabledDecorators(spanType),
@@ -55,7 +54,7 @@ export function createEditorSchema(
     inlineObjects: inlineObjectTypes,
     blockObjects: [],
     annotations: (spanType as SpanSchemaType).annotations,
-  }
+  } as PortableTextMemberSchemaTypes
 }
 
 function resolveStyles(blockType: ObjectSchemaType) {

@@ -1,7 +1,9 @@
 import {
+  type BlockDecoratorRenderProps,
   type EditorChange,
   type EditorEmittedEvent,
   EditorProvider,
+  type Patch,
   PortableTextEditable,
   type RenderAnnotationFunction,
   type RenderChildFunction,
@@ -23,19 +25,22 @@ import {
   usePortal,
   useToast,
 } from '@sanity/ui'
-import {type JSX, useCallback, useEffect, useMemo, useState} from 'react'
+import {type ComponentType, type JSX, useCallback, useEffect, useMemo, useState} from 'react'
 import {
   type ArrayOfObjectsInputProps,
-  ChangeIndicator,
+  type FormPatch,
   type Path,
   type PortableTextBlock,
   type PortableTextInputProps,
-  useConnectionState,
 } from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {
+  ChangeIndicator,
+  SANITY_PATCH_TYPE,
+  useConnectionState,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import styled from 'styled-components'
 
-import {toFormPatches} from '../utils'
 import {createEditorSchema} from '../utils/schema'
 import {Annotation} from './Annotation'
 import {annotationMap, decoratorMap} from './defaultPreviews'
@@ -45,6 +50,10 @@ import {ModalForm} from './ModalForm'
 import {Toolbar} from './Toolbar'
 
 const EMPTY_ARRAY: [] = []
+
+function toFormPatches(patches: Patch[]): FormPatch[] {
+  return patches.map((p: Patch) => ({...p, patchType: SANITY_PATCH_TYPE}) as FormPatch)
+}
 
 const InputWrapper = styled(Card)`
   position: relative;
@@ -121,7 +130,11 @@ function EditorChangePlugin(props: {onChange: (change: EditorChange) => void}) {
           })
           break
         case 'mutation':
-          props.onChange(event)
+          props.onChange({
+            type: 'mutation',
+            patches: event.patches,
+            snapshot: event.value,
+          })
           break
         case 'patch': {
           props.onChange(event)
@@ -208,7 +221,9 @@ export function OneLinePtInput(props: ArrayOfObjectsInputProps): JSX.Element {
 
   // Render custom decorators or use the default ones
   const renderDecorator: RenderDecoratorFunction = useCallback((decoratorProps) => {
-    const CustomDecoratorComponent = decoratorProps.schemaType.component
+    const CustomDecoratorComponent = (
+      decoratorProps.schemaType as {component?: ComponentType<BlockDecoratorRenderProps>}
+    ).component
     if (CustomDecoratorComponent) return <CustomDecoratorComponent {...decoratorProps} />
     return (decoratorMap.get(decoratorProps.value) ?? ((dProps) => dProps.children))(decoratorProps)
   }, [])
@@ -373,7 +388,8 @@ function UpdateValuePlugin(props: {value: Array<PortableTextBlock> | undefined})
  *
  * `EditorProvider` doesn't have a `readOnly` prop. Instead, this custom PTE
  * plugin listens for the prop change and sends a `toggle readOnly` event to
- * the editor.
+ * the editor. The editor ignores the event until it has synced its initial
+ * value, so it is sent again when the editor emits `ready`.
  */
 function UpdateReadOnlyPlugin(props: {readOnly: boolean}) {
   const editor = useEditor()
@@ -383,6 +399,13 @@ function UpdateReadOnlyPlugin(props: {readOnly: boolean}) {
       type: 'update readOnly',
       readOnly: props.readOnly,
     })
+    const subscription = editor.on('ready', () => {
+      editor.send({
+        type: 'update readOnly',
+        readOnly: props.readOnly,
+      })
+    })
+    return () => subscription.unsubscribe()
   }, [editor, props.readOnly])
 
   return null
