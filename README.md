@@ -1,6 +1,7 @@
-# DEPRECATED
+> [!DEPRECATED]
+> This plugin is now deprecated as Sanity offers a configuration option directly in Portable Text for single line fields.
 
-This is now deprecated as Sanity offers a configuration option directly in Portable Text for single line fields:
+Instead of using this plugin, use configuration like the below for our of the box one line Portable Text:
 
 ```
 import { defineField, defineArrayMember } from 'sanity'
