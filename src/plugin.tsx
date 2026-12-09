@@ -1,10 +1,22 @@
-import {InputProps, isArrayOfBlocksInputProps} from 'sanity'
+import {type JSX, lazy, Suspense} from 'react'
+import {type ArrayOfObjectsInputProps, InputProps, isArrayOfBlocksInputProps} from 'sanity'
 import {definePlugin} from 'sanity'
 import {PreviewConfig} from 'sanity'
 
-import {OneLinePtInput} from './components/OneLinePtInput'
 import {toPlainText} from './utils'
 import {isOneLinePortableTextInputProps} from './utils/schema'
+
+const LazyOneLinePtInput = lazy(() =>
+  import('./components/OneLinePtInput').then((module) => ({default: module.OneLinePtInput})),
+)
+
+export function OneLinePtInput(props: ArrayOfObjectsInputProps): JSX.Element {
+  return (
+    <Suspense fallback={null}>
+      <LazyOneLinePtInput {...props} />
+    </Suspense>
+  )
+}
 
 /**
  * Usage in `sanity.config.ts` (or .js)

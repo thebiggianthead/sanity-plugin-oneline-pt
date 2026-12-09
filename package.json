@@ -17,16 +17,14 @@
   "license": "MIT",
   "author": "Tom Smith <tom@sanity.io>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -44,26 +42,26 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@portabletext/editor": "^1.45.3",
-    "@portabletext/plugin-markdown-shortcuts": "^1.0.9",
-    "@portabletext/plugin-one-line": "^1.0.12",
+    "@portabletext/editor": "^3.3.3",
+    "@portabletext/plugin-markdown-shortcuts": "^4.0.0",
+    "@portabletext/plugin-one-line": "^3.0.0",
     "@sanity/color": "^3.0.6",
     "@sanity/icons": "^3.7.0",
     "@sanity/incompatible-plugin": "^1.0.5",
     "@sanity/ui": "^2",
-    "@sanity/util": "^3.82.0",
+    "@sanity/util": "^6.28.0",
     "lodash": "^4.17.21"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
-    "@sanity/pkg-utils": "^7.2.2",
-    "@sanity/plugin-kit": "^4.0.19",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/semantic-release-preset": "^5.0.0",
     "@types/lodash": "^4.17.16",
     "@types/react": "^19.1.0",
-    "@typescript-eslint/eslint-plugin": "^8.29.1",
-    "@typescript-eslint/parser": "^8.29.1",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.1.1",
     "eslint-config-sanity": "^7.1.4",
@@ -74,19 +72,30 @@
     "lint-staged": "^15.5.0",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.10",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^3.82.0",
-    "typescript": "^5.8.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@sanity/ui": "^2",
-    "react": "^18 || ^19",
-    "sanity": "^3",
-    "styled-components": "^6"
+    "react": "^19.2.2",
+    "sanity": "^6.28.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
-  "packageManager": "pnpm@9.12.3"
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  }
 }

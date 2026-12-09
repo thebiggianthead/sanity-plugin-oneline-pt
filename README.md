@@ -2,7 +2,7 @@
 
 A one line portable text input. Support decorators, annotations and inline objects.
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v6 and v7** plugin.
 
 ## Installation
 

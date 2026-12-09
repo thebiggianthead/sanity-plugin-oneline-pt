@@ -2,7 +2,7 @@ import {BlockChildRenderProps, useEditor, useEditorSelector} from '@portabletext
 import * as selectors from '@portabletext/editor/selectors'
 import {EditIcon, TrashIcon} from '@sanity/icons'
 import {Box, Button, Flex, Popover, Text} from '@sanity/ui'
-import {cloneDeep} from 'lodash'
+import cloneDeep from 'lodash/cloneDeep.js'
 import {
   type Dispatch,
   type JSX,
@@ -12,7 +12,13 @@ import {
   useMemo,
   useState,
 } from 'react'
-import {type KeyedObject, type Path, pathToString, RenderPreviewCallback} from 'sanity'
+import {
+  type KeyedObject,
+  type Path,
+  pathToString,
+  RenderPreviewCallback,
+  type SchemaType,
+} from 'sanity'
 import styled from 'styled-components'
 
 import {Root} from './InlineBlock.styles'
@@ -119,7 +125,7 @@ export function InlineBlock(props: InlineBlockProps): JSX.Element {
   const blockPreview = useMemo(() => {
     return renderPreview({
       layout: 'inline',
-      schemaType: inlineBlockProps.schemaType,
+      schemaType: inlineBlockProps.schemaType as SchemaType,
       skipVisibilityCheck: true,
       value: inlineBlockProps.value,
       fallbackTitle: 'Click to edit',
