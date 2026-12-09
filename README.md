@@ -1,3 +1,25 @@
+# DEPRECATED
+
+This is now deprecated as Sanity offers a configuration option directly in Portable Text for single line fields:
+
+```
+import { defineField, defineArrayMember } from 'sanity'
+
+export default defineField({
+  name: 'oneLineEditor',
+  title: 'One-Line Editor',
+  type: 'array',
+  of: [
+    defineArrayMember({
+      type: 'block',
+      options: {
+        oneLine: true,
+      },
+    }),
+  ],
+})
+```
+
 # sanity-plugin-oneline-pt
 
 A one line portable text input. Support decorators, annotations and inline objects.
